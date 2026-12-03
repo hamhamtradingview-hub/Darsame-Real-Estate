@@ -71,7 +71,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 </div></header>
 <main id="app" tabindex="-1"></main>
 <footer><div class="wrap two" id="foot"></div></footer>
-<a class="wa" id="wa" href="https://wa.me/+252 063-8775464" rel="noopener">WhatsApp</a><!-- PHONE: replace 252000000000 -->
+<a class="wa" id="wa" href="https://wa.me/252000000000" rel="noopener">WhatsApp</a><!-- PHONE: replace 252000000000 -->
 <script>
 /* ===== 1. TEXT: each entry = [English, Somali]. Edit both here. ===== */
 const T={
@@ -91,7 +91,7 @@ w3:['Support from viewing to closing','Taageero ilaa aragtida iyo xidhitaanka'],
 tes:['What customers say (sample text)','Waxa macaamiisha yidhaahdaan (tusaale)'],
 ctah:['Ready to talk about your next property?','Ma diyaar u tahay inaan ka hadalno hantidaada xigta?'],ctab:['Send us a message and we will reply soon.','Noo dir fariin, dhawaan ayaan kuugu jawaabi doonaa.'],
 fq:['Quick links','Isku-xirayaal degdeg ah'],fc:['Contact','Xiriir'],
-ph:['Phone: +252 0638775464','Taleefan: +252 0638775464'],em:['Email: darsamereal@gmail.com','Email:darsamereal@gmail.com '],ad:['Address: Main Street, Hargeysa,Bad Cas','Cinwaan: Wadada Weyn, Hargeysa,Bad Cas'],
+ph:['Phone: +252 00 000 0000','Taleefan: +252 00 000 0000'],em:['Email: info@darsame.example','Email: info@darsame.example'],ad:['Address: Main Street, Hargeysa (placeholder)','Cinwaan: Wadada Weyn, Hargeysa (tusaale)'],
 type:['Listing type','Nooca xayeysiiska'],buyh:['Buy House','Iibso Guri'],rentb:['Rent','Kirayso'],buyl:['Buy Land','Iibso Dhul'],
 pt:['Property type','Nooca hantida'],house:['House','Guri'],apt:['Apartment','Gabal-guri'],land:['Land','Dhul'],
 area:['Location','Goobta'],any:['Any','Dhammaan'],mn:['Min price ($)','Qiimaha ugu yar ($)'],mx:['Max price ($)','Qiimaha ugu badan ($)'],
@@ -242,39 +242,6 @@ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-presse
 paint();window.scrollTo(0,0)}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('dre-lang',lang)}catch(e){}route()});
 window.addEventListener('hashchange',route);load().then(route);
-</script>
-  
-<!-- 1. Supabase Library -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- 2. Supabase Connection + Test -->
-<script>
-const SUPABASE_URL = 'https://kjypqzgwsnlmnadamjjf.supabase.co/rest/v1/';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqeXBxemd3c25sbW5hZGFtampmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDIyNzMsImV4cCI6MjExMTg3ODI3M30.9Hds6C4vIx4_wA0ZQO3z0V2aDMvA2q4amIQj5JvqMSY';
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-// Test connection
-async function testSupabaseConnection() {
-    const { data, error } = await supabaseClient
-        .from('listings')
-        .select('*')
-        .limit(5);
-
-    if (error) {
-        console.error('Connection Error:', error.message);
-    } else {
-        console.log('Supabase Connected:', data);
-    }
-}
-
-testSupabaseConnection();
-</script>
-  <script>
-alert("JavaScript is working!");
 </script>
 </body>
 </html>
