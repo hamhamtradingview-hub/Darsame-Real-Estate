@@ -196,7 +196,7 @@ function nav(){$('#nav').innerHTML=[['home','home'],['properties','props'],['fav
 function favs(){const l=L.filter(i=>FAV.includes(i.id));return `<section><div class="wrap"><h1 style="font-size:2.2rem">${t('fvt')}</h1>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<p class="card svc">${t('fv0')}</p>`}</div></section>`}
 /* ===== ADMIN (only the site owner/editors see the panel). Saving republishes the site with the new listings. ===== */
 /* ===== SUPABASE: paste your two values below. The anon key is public and safe; NEVER paste the service_role key. ===== */
-const SB_URL='PASTE_URL_HERE',SB_KEY='PASTE_ANON_KEY_HERE',CFG=!SB_URL.includes('PASTE');
+const SB_URL='https://kjypqzgwsnlmnadamjjf.supabase.co/rest/v1/',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqeXBxemd3c25sbW5hZGFtampmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDIyNzMsImV4cCI6MjExMTg3ODI3M30.9Hds6C4vIx4_wA0ZQO3z0V2aDMvA2q4amIQj5JvqMSY',CFG=!SB_URL.includes('PASTE');
 let TOKEN='';try{TOKEN=sessionStorage.getItem('dre-tk')||''}catch(e){}isAdm=!!TOKEN;
 const H=a=>({apikey:SB_KEY,Authorization:'Bearer '+(a||SB_KEY),'Content-Type':'application/json'});
 async function load(){if(!CFG)return;try{const r=await fetch(SB_URL+'/rest/v1/listings?select=*&order=created_at.desc',{headers:H()});if(!r.ok)throw 0;
