@@ -243,56 +243,5 @@ paint();window.scrollTo(0,0)}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('dre-lang',lang)}catch(e){}route()});
 window.addEventListener('hashchange',route);load().then(route);
 </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-const SUPABASE_URL = 'Yhttps://kjypqzgwsnlmnadamjjf.supabase.co/rest/v1/';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqeXBxemd3c25sbW5hZGFtampmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDIyNzMsImV4cCI6MjExMTg3ODI3M30.9Hds6C4vIx4_wA0ZQO3z0V2aDMvA2q4amIQj5JvqMSY';
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-    <script>
-async function testSupabaseConnection() {
-  const { data, error } = await supabaseClient
-    .from('listings')
-    .select('*')
-    .limit(5);
-
-  if (error) {
-    console.error('Connection Error:', error.message);
-  } else {
-    console.log('Supabase Connected:', data);
-  }
-}
-
-testSupabaseConnection();
-</script> 
-  const SUPABASE_URL = 'Yhttps://kjypqzgwsnlmnadamjjf.supabase.co/rest/v1/';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqeXBxemd3c25sbW5hZGFtampmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDIyNzMsImV4cCI6MjExMTg3ODI3M30.9Hds6C4vIx4_wA0ZQO3z0V2aDMvA2q4amIQj5JvqMSY';
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-    <script>
-async function testSupabaseConnection() {
-  const { data, error } = await supabaseClient
-    .from('listings')
-    .select('*')
-    .limit(5);
-
-  if (error) {
-    console.error('Connection Error:', error.message);
-  } else {
-    console.log('Supabase Connected:', data);
-  }
-}
-
-testSupabaseConnection();
-</script>
-</script>
-</script>
-  
 </body>
 </html>
