@@ -243,6 +243,8 @@ paint();window.scrollTo(0,0)}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('dre-lang',lang)}catch(e){}route()});
 window.addEventListener('hashchange',route);load().then(route);
 
+  
+<srcipt> 
   sync function testSupabaseConnection() {
     const { data, error } = await supabaseClient
         .from('listings')
@@ -255,7 +257,9 @@ window.addEventListener('hashchange',route);load().then(route);
         console.log('Supabase Connected:', data);
     }
 }
-</script>
   
+  </srcipt>
+  
+</script>
 </body>
 </html>
