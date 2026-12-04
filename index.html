@@ -72,6 +72,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 <main id="app" tabindex="-1"></main>
 <footer><div class="wrap two" id="foot"></div></footer>
 <a class="wa" id="wa" href="https://wa.me/252000000000" rel="noopener">WhatsApp</a><!-- PHONE: replace 252000000000 -->
+<script src="config.js"></script>
 <script>
 /* ===== 1. TEXT: each entry = [English, Somali]. Edit both here. ===== */
 const T={
@@ -196,7 +197,7 @@ function nav(){$('#nav').innerHTML=[['home','home'],['properties','props'],['fav
 function favs(){const l=L.filter(i=>FAV.includes(i.id));return `<section><div class="wrap"><h1 style="font-size:2.2rem">${t('fvt')}</h1>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<p class="card svc">${t('fv0')}</p>`}</div></section>`}
 /* ===== ADMIN (only the site owner/editors see the panel). Saving republishes the site with the new listings. ===== */
 /* ===== SUPABASE: paste your two values below. The anon key is public and safe; NEVER paste the service_role key. ===== */
-const SB_URL='PASTE_URL_HERE',SB_KEY='PASTE_ANON_KEY_HERE',CFG=!SB_URL.includes('PASTE');
+const SB_URL=window.SB_URL||'',SB_KEY=window.SB_KEY||'',CFG=!!(SB_URL&&SB_KEY)&&!SB_URL.includes('PASTE')&&!SB_KEY.includes('PASTE');
 let TOKEN='';try{TOKEN=sessionStorage.getItem('dre-tk')||''}catch(e){}isAdm=!!TOKEN;
 const H=a=>({apikey:SB_KEY,Authorization:'Bearer '+(a||SB_KEY),'Content-Type':'application/json'});
 function dbStatus(ok,m){if(!/[?&]status/.test(location.search))return;let e=document.getElementById('dbs');if(!e){e=document.createElement('div');e.id='dbs';e.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9;padding:8px 14px;border-radius:99px;color:#fff;font:600 13px Inter,sans-serif';document.body.appendChild(e)}e.textContent=m||(ok?'Supabase: lagu xidhay ✓':'Supabase: lama xidhin ✗');e.style.background=ok?'#1a7f45':'#b3261e'}
