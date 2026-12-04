@@ -30,6 +30,7 @@ input,select,textarea{font:inherit;padding:10px;border:1px solid var(--line);bor
 .seg button{border:0;background:#fff;padding:6px 12px;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
 .item{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border:0}.item small{color:var(--mut)}.tag{background:var(--blk);color:#fff;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;margin-right:6px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.thumbs>div{position:relative}.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--blk);color:#fff;cursor:pointer}
 .msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--blk);color:#fff;padding:12px 20px;border-radius:12px;z-index:9}
 .login{min-height:80vh;display:grid;place-items:center;padding:20px}.login .card{width:min(420px,100%);display:grid;gap:12px;text-align:center}
 .login img{width:92px;margin:0 auto;border-radius:50%}[hidden]{display:none!important}
@@ -55,7 +56,8 @@ input,select,textarea{font:inherit;padding:10px;border:1px solid var(--line);bor
 <label>Cabbirka (m²)<input id="s" type="number" min="0" required></label>
 <div><strong>Magaca</strong><br><div class="seg"><button type="button" data-g="t" data-l="en" aria-pressed="true">English</button><button type="button" data-g="t" data-l="so" aria-pressed="false">Soomaali</button></div><input id="tv"></div>
 <div><strong>Faahfaahinta</strong><br><div class="seg"><button type="button" data-g="d" data-l="en" aria-pressed="true">English</button><button type="button" data-g="d" data-l="so" aria-pressed="false">Soomaali</button></div><textarea id="dv" rows="4"></textarea></div>
-<p class="note" style="font-size:.8rem;color:var(--mut);margin:0">Haddii aad luqad keliya qorto, tan kale waa la koobiyeynayaa. Sawirada dib ayaa lagu dari doonaa.</p>
+<div><strong>Sawirada</strong><div class="thumbs" id="ph"></div><input id="fi" type="file" accept="image/*" multiple><p style="font-size:.8rem;color:var(--mut);margin:4px 0 0">Ugu badnaan 6 sawir. Sawirka koowaad ayaa ah kan ugu weyn ee kaarka.</p></div>
+<p class="note" style="font-size:.8rem;color:var(--mut);margin:0">Haddii aad luqad keliya qorto, tan kale waa la koobiyeynayaa.</p>
 <div class="g2"><button class="btn">Kaydi</button><button type="button" class="btn g" id="cn">Hanti cusub</button></div>
 </form></aside>
 </div></main></div>
@@ -65,7 +67,7 @@ input,select,textarea{font:inherit;padding:10px;border:1px solid var(--line);bor
 const SB_URL=(window.SB_URL||'').trim().replace(/\/rest\/v1.*$/,'').replace(/\/+$/,''),SB_KEY=(window.SB_KEY||'').trim();
 const CFG=!!(SB_URL&&SB_KEY)&&!SB_URL.includes('PASTE')&&!SB_KEY.includes('PASTE'); /* true = Supabase values were pasted */
 function setDb(ok,m){const e=$('#db');e.textContent=m||(ok?'Supabase: lagu xidhay ✓':'Supabase: lama xidhin ✗');e.style.background=ok?'#1a7f45':'#b3261e'}
-const $=s=>document.querySelector(s);let tk='',rows=[],ed=null;try{tk=sessionStorage.getItem('dre-tk')||''}catch(e){}
+const $=s=>document.querySelector(s);let tk='',rows=[],ed=null,imgs=[];try{tk=sessionStorage.getItem('dre-tk')||''}catch(e){}
 const cur={t:'en',d:'en'},tx={t:{en:'',so:''},d:{en:'',so:''}};
 const KL={sale:'Iib',rent:'Kiro',land:'Dhul'};
 const H=a=>{const h={apikey:SB_KEY,'Content-Type':'application/json'},b=a||(SB_KEY.startsWith('eyJ')?SB_KEY:'');if(b)h.Authorization='Bearer '+b;return h};
@@ -77,23 +79,29 @@ function out(){tk='';try{sessionStorage.removeItem('dre-tk')}catch(e){}show()}
 function draw(){const q=$('#q').value.trim().toLowerCase(),n=k=>rows.filter(r=>r.kind===k).length;
 $('#st').innerHTML=[['Wadarta',rows.length],['Iib',n('sale')],['Kiro',n('rent')],['Dhul',n('land')]].map(([a,b])=>`<div class="card"><b>${b}</b><span>${a}</span></div>`).join('');
 const l=rows.filter(r=>!q||[r.title_en,r.title_so,r.area].join(' ').toLowerCase().includes(q));
-$('#ls').innerHTML=l.length?l.map(r=>`<div class="item"><div><span class="tag">${KL[r.kind]}</span><strong>${r.title_so||r.title_en||''}</strong><br><small>${r.area} · $${(+r.price).toLocaleString('en-US')} · ${r.size} m²</small></div><div><button class="btn g" data-e="${r.id}">Wax ka beddel</button> <button class="btn r" data-d="${r.id}">Tirtir</button></div></div>`).join(''):'<p style="color:var(--mut)">Hanti lama helin.</p>'}
+$('#ls').innerHTML=l.length?l.map(r=>`<div class="item"><div style="display:flex;gap:12px;align-items:center">${r.images&&r.images[0]?`<img src="${r.images[0]}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px">`:''}<div><span class="tag">${KL[r.kind]}</span><strong>${r.title_so||r.title_en||''}</strong><br><small>${r.area} · $${(+r.price).toLocaleString('en-US')} · ${r.size} m²</small></div></div><div><button class="btn g" data-e="${r.id}">Wax ka beddel</button> <button class="btn r" data-d="${r.id}">Tirtir</button></div></div>`).join(''):'<p style="color:var(--mut)">Hanti lama helin.</p>'}
 function tgl(){const land=$('#k').value==='land';$('#bb').hidden=land;if(land)$('#p').value='land'}
 function showTx(g){$('#'+g+'v').value=tx[g][cur[g]];document.querySelectorAll('[data-g="'+g+'"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===cur[g]))}
-function fill(r){ed=r?r.id:null;$('#ft').textContent=r?'Wax ka beddel hantida':'Hanti cusub';$('#cn').textContent=r?'Jooji':'Hanti cusub';
+function fill(r){ed=r?r.id:null;imgs=r?[...(r.images||[])]:[];drawImgs();$('#ft').textContent=r?'Wax ka beddel hantida':'Hanti cusub';$('#cn').textContent=r?'Jooji':'Hanti cusub';
 $('#k').value=r?r.kind:'sale';$('#p').value=r?r.ptype:'house';$('#a').value=r?dec(r.area):'';$('#pr').value=r?r.price:'';$('#b').value=r?r.beds:'';$('#ba').value=r?r.baths:'';$('#s').value=r?r.size:'';
 tx.t={en:r?dec(r.title_en):'',so:r?dec(r.title_so):''};tx.d={en:r?dec(r.desc_en):'',so:r?dec(r.desc_so):''};showTx('t');showTx('d');tgl()}
 async function call(url,opt){try{const r=await fetch(url,{...opt,headers:H(tk)});if(r.status===401||r.status===403){out();toast('Fadlan mar kale gal.');return false}if(!r.ok)throw 0;return true}catch(e){toast('Lama kaydin karin. Isku day mar kale.');return false}}
 $('#lf').onsubmit=async e=>{e.preventDefault();if(!CFG){$('#le').textContent='Marka hore ku dhaji Supabase URL iyo anon key faylka admin.html.';return}try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:e.target.em.value,password:e.target.pw.value})});if(!r.ok){const j=await r.json().catch(()=>({})),m=j.error_description||j.msg||j.message||'';$('#le').textContent=/not confirmed/i.test(m)?'Email-kaaga lama xaqiijin. Supabase: Authentication, Users, user-ka dooro oo xaqiiji.':/invalid login/i.test(m)?'Email ama furaha sirta waa khalad.':(/api key|apikey/i.test(m)||r.status===401)?'Anon key-gu waa khalad. Dib uga koobi Supabase: Settings, API.':'Khalad: '+(m||r.status);return}tk=(await r.json()).access_token;try{sessionStorage.setItem('dre-tk',tk)}catch(x){}$('#le').textContent='';show()}catch(x){$('#le').textContent='Database lama gaari karo.'}};
 $('#f').onsubmit=async e=>{e.preventDefault();let te=tx.t.en.trim(),ts=tx.t.so.trim(),de=tx.d.en.trim(),ds=tx.d.so.trim();if(!te&&!ts){toast('Fadlan geli magac (English ama Soomaali).');return}
 te=te||ts;ts=ts||te;de=de||ds;ds=ds||de;const land=$('#k').value==='land';
-const row={kind:$('#k').value,ptype:land?'land':$('#p').value,area:sv($('#a').value.trim()),price:+$('#pr').value,beds:land?0:+$('#b').value||0,baths:land?0:+$('#ba').value||0,size:+$('#s').value,title_en:sv(te),title_so:sv(ts),desc_en:sv(de),desc_so:sv(ds)};
+const row={kind:$('#k').value,ptype:land?'land':$('#p').value,area:sv($('#a').value.trim()),price:+$('#pr').value,beds:land?0:+$('#b').value||0,baths:land?0:+$('#ba').value||0,size:+$('#s').value,title_en:sv(te),title_so:sv(ts),desc_en:sv(de),desc_so:sv(ds),images:imgs};
 if(await call(SB_URL+'/rest/v1/listings'+(ed?'?id=eq.'+ed:''),{method:ed?'PATCH':'POST',body:JSON.stringify(row)})){toast('La kaydiyay. Website-ka way ka muuqataa.');fill(null);load()}};
 $('#ls').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e){fill(rows.find(r=>r.id==b.dataset.e));$('#f').scrollIntoView({behavior:'smooth'})}
 if(b.dataset.d){if(b.dataset.ok){if(await call(SB_URL+'/rest/v1/listings?id=eq.'+b.dataset.d,{method:'DELETE'})){toast('La tirtiray.');load()}}else{b.dataset.ok=1;b.textContent='Mar kale taabo'}}};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{cur[b.dataset.g]=b.dataset.l;showTx(b.dataset.g)});
 ['t','d'].forEach(g=>$('#'+g+'v').oninput=e=>tx[g][cur[g]]=e.target.value);
 $('#k').onchange=tgl;$('#q').oninput=draw;$('#cn').onclick=()=>fill(null);$('#out').onclick=out;
+function drawImgs(){$('#ph').innerHTML=imgs.map((u,i)=>`<div><img src="${u}" alt=""><button type="button" data-x="${i}" aria-label="Ka saar">×</button></div>`).join('')}
+function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.82)};i.onerror=no;i.src=u})}
+$('#ph').onclick=e=>{const b=e.target.closest('[data-x]');if(b){imgs.splice(+b.dataset.x,1);drawImgs()}};
+$('#fi').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){if(imgs.length>=6){toast('Ugu badnaan 6 sawir.');break}toast('Sawirka waa la rarayaa...');
+try{const b=await shrink(f),n=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg',r=await fetch(SB_URL+'/storage/v1/object/photos/'+n,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+tk,'Content-Type':'image/jpeg'},body:b});
+if(r.status===401||r.status===403){toast('Lama ogolaan. Hubi inaad ku runtay photos.sql.');return}if(!r.ok)throw 0;imgs.push(SB_URL+'/storage/v1/object/public/photos/'+n);drawImgs();toast('Sawirka waa la geliyay. Kaydi hantida.')}catch(x){toast('Sawirka lama rari karin.')}}};
 fill(null);show();
 </script>
 </body>
