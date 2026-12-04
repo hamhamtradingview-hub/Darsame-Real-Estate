@@ -68,11 +68,11 @@ function setDb(ok,m){const e=$('#db');e.textContent=m||(ok?'Supabase: lagu xidha
 const $=s=>document.querySelector(s);let tk='',rows=[],ed=null;try{tk=sessionStorage.getItem('dre-tk')||''}catch(e){}
 const cur={t:'en',d:'en'},tx={t:{en:'',so:''},d:{en:'',so:''}};
 const KL={sale:'Iib',rent:'Kiro',land:'Dhul'};
-const H=a=>({apikey:SB_KEY,Authorization:'Bearer '+(a||SB_KEY),'Content-Type':'application/json'});
+const H=a=>{const h={apikey:SB_KEY,'Content-Type':'application/json'},b=a||(SB_KEY.startsWith('eyJ')?SB_KEY:'');if(b)h.Authorization='Bearer '+b;return h};
 const sv=x=>x.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),dec=x=>{const e=document.createElement('textarea');e.innerHTML=x||'';return e.value};
 function toast(m){const e=$('#msg');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
 function show(){$('#lg').hidden=!!tk;$('#app').hidden=!tk;if(tk){if(CFG)load();else setDb(0,'Supabase: URL/key lama dhigin ✗')}}
-async function load(){try{const r=await fetch(SB_URL+'/rest/v1/listings?select=*&order=created_at.desc',{headers:H(tk)});if(r.status===401)return out();if(!r.ok)throw 0;rows=await r.json();draw();setDb(1)}catch(e){setDb(0);toast('Database lama gaari karo. Hubi URL-ka iyo key-ga.')}}
+async function load(){try{const r=await fetch(SB_URL+'/rest/v1/listings?select=*&order=created_at.desc',{headers:H(tk)});if(r.status===401)return out();if(!r.ok)throw r.status;rows=await r.json();draw();setDb(1)}catch(e){setDb(0,'Supabase: lama xidhin ✗ ('+((e&&e.message)||e)+')');toast('Database lama gaari karo. Hubi URL-ka iyo key-ga.')}}
 function out(){tk='';try{sessionStorage.removeItem('dre-tk')}catch(e){}show()}
 function draw(){const q=$('#q').value.trim().toLowerCase(),n=k=>rows.filter(r=>r.kind===k).length;
 $('#st').innerHTML=[['Wadarta',rows.length],['Iib',n('sale')],['Kiro',n('rent')],['Dhul',n('land')]].map(([a,b])=>`<div class="card"><b>${b}</b><span>${a}</span></div>`).join('');
