@@ -144,7 +144,7 @@ return `<div class="hero"><div class="wrap"><h1>${t('hh')}</h1><p>${t('hs')}</p>
 <section><div class="wrap"><div class="grid">${[['sale','s1'],['rent','s2'],['land','s3']].map(([k,s])=>`<a class="card svc" href="#properties" onclick="F={...F,k:'${k}'}"><h3>${t(s)}</h3><p>${t(s+'d')}</p></a>`).join('')}</div></div></section>
 <section><div class="wrap"><h2>${t('feat')}</h2><div class="grid">${fl.map(card).join('')}</div><p><a class="btn alt" href="#properties">${t('all')}</a></p></div></section>
 <section><div class="wrap"><h2>${t('why')}</h2><div class="grid">${[1,2,3].map(n=>`<div class="card svc"><h3>${t('w'+n)}</h3><p>${t('w'+n+'d')}</p></div>`).join('')}</div></div></section>
-<section><div class="wrap"><h2>${t('tes')}</h2><div class="grid">${[1,2,3].map(n=>`<blockquote class="card svc" style="margin:0"><p>${lang==='so'?'“Adeegga wuu degdeg ahaa, qiimihiina waa cad yahay.”':'“The service was quick and the price was clear.”'}</p><span class="note">${t('ph1')} ${n}</span></blockquote>`).join('')}</div></div></section>
+<section><div class="wrap"><h2>${t('tes')}</h2><div class="grid">${tesList()}</div></div></section>
 <section><div class="wrap"><div class="cta"><h2>${t('ctah')}</h2><p>${t('ctab')}</p><a class="btn" href="#contact">${t('contact')}</a></div></div></section>`}
 function props(){const as=[...new Set(L.map(i=>i.a))];
 return `<section><div class="wrap"><h1 style="font-size:2.2rem">${t('props')}</h1>
@@ -179,15 +179,16 @@ ${full?`<label>${t('fe')}<input name="e" type="email" autocomplete="email"><span
 function bindForms(){document.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=n=>f.elements[n]?f.elements[n].value.trim():null;
 const bad={n:!v('n'),p:!/^[+\d\s()-]{7,}$/.test(v('p')),e:v('e')!==null&&!/^\S+@\S+\.\S+$/.test(v('e')),m:!v('m')};const key={n:'e1',p:'e2',e:'e3',m:'e4'};let ok=true;
 for(const k in bad){const s=f.querySelector(`[data-e=${k}]`);if(s){s.textContent=bad[k]?t(key[k]):'';if(bad[k])ok=false}}
-if(ok){/* SEND: connect to your email service here */const o=f.querySelector('.ok');o.textContent=t('okm');o.hidden=false;f.reset()}})}
+if(ok)send(f,v)})}
 function detail(id){const i=L.find(x=>x.id===id);if(!i)return props();
 return `<section><div class="wrap"><a href="#properties">← ${t('back')}</a><div class="gal" style="margin-top:14px">${ph(i)}${ph(i,1)}${ph(i,2)}</div>
 <div class="two" style="margin-top:28px"><div><h1 style="font-size:2rem">${ti(i)}</h1><p class="price">${money(i)} <button class="hb" style="position:static;vertical-align:middle;margin-left:8px" data-fav="${i.id}"></button></p><p>${i.a}, Hargeysa</p><p>${de(i)}</p>
 <h3>${t('det')}</h3><dl><dt>${t('type')}</dt><dd>${kb(i)}</dd><dt>${t('size')}</dt><dd>${i.s} m²</dd>${i.k==='land'?'':`<dt>${t('bd')}</dt><dd>${i.b}</dd><dt>${t('ba')}</dt><dd>${i.ba}</dd>`}</dl>
 ${i.f.length?`<h3 style="margin-top:18px">${t('feats')}</h3><ul>${i.f.map(x=>`<li>${x[lang==='so'?1:0]}</li>`).join('')}</ul>`:''}<p class="note">${t('ph1')}</p></div>
 <div><h3>${t('inq')}</h3>${form(false,'d')}</div></div></div></section>`}
-function about(){return `<section><div class="wrap two"><div><h1 style="font-size:2.2rem">${t('ab')}</h1><p>${t('abt')}</p><h2>${t('mis')}</h2><p>${t('mist')}</p></div><div class="ph" style="--h:150;border-radius:16px">${ico}</div></div></section>
-<section><div class="wrap"><h2>${t('team')}</h2><div class="grid">${[1,2,3].map(n=>`<div class="card svc"><h3>${t('tm')} ${n}</h3><p class="note">${t('role')}</p></div>`).join('')}</div></div></section>`}
+function about(){const tm=S.team.length?S.team:[1,2,3].map(n=>({name:t('tm')+' '+n,role_en:t('role'),role_so:t('role')}));
+return `<section><div class="wrap two"><div><h1 style="font-size:2.2rem">${t('ab')}</h1><p>${t('abt')}</p><h2>${t('mis')}</h2><p>${t('mist')}</p></div>${safe(S.aphoto)?`<img src="${safe(S.aphoto)}" alt="${t('ab')}" loading="lazy" style="width:100%;border-radius:16px;object-fit:cover;aspect-ratio:4/3">`:`<div class="ph" style="--h:150;border-radius:16px">${ico}</div>`}</div></section>
+<section><div class="wrap"><h2>${t('team')}</h2><div class="grid">${tm.map(m=>`<div class="card">${safe(m.photo)?`<img src="${safe(m.photo)}" alt="${E(m.name)}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover">`:''}<div class="in"><h3>${E(m.name)}</h3><p class="note">${E(lang==='so'?(m.role_so||m.role_en):(m.role_en||m.role_so))}</p></div></div>`).join('')}</div></div></section>`}
 function contact(){return `<section><div class="wrap two"><div><h1 style="font-size:2.2rem">${t('contact')}</h1><p>${t('ph')}</p><p>${t('em')}</p><p>${t('ad')}</p><p>${t('hrs')}</p>
 <div class="ph" style="--h:200;aspect-ratio:16/9;border-radius:16px;text-align:center;padding:12px">${t('map')}</div></div>${form(true,'c')}</div></section>`}
 
@@ -230,6 +231,27 @@ const dl=e.target.closest('[data-dl]');if(dl){if(dl.dataset.ok){await del(+dl.da
 const al=e.target.closest('[data-al]');if(al){const v=al.dataset.al,g=v[0];if(g==='t')admT=v.slice(1);else admD=v.slice(1);document.querySelectorAll('[data-lg^='+g+']').forEach(d=>d.style.display=d.dataset.lg===v?'block':'none');document.querySelectorAll('[data-al^='+g+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset.al===v));return}
 if(e.target.closest('[data-lo]')){logout();return}
 if(e.target.closest('[data-cn]')){editId=null;route()}});
+
+/* ===== SITE SETTINGS (contact details, about, team, testimonials) come from Supabase; admin edits them ===== */
+const E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={team:[],tes:[]};
+const safe=u=>u&&String(u).startsWith(SB_URL)?E(u):'',link=u=>/^https?:\/\//.test(u||'')?E(u):'';
+T.serr2=['Could not send. Please call us or use WhatsApp.','Lama dirin karin. Fadlan naga wac ama isticmaal WhatsApp.'];
+function applySite(){
+if(S.phone)T.ph=['Phone: '+E(S.phone),'Taleefan: '+E(S.phone)];
+if(S.email)T.em=['Email: '+E(S.email),'Email: '+E(S.email)];
+if(S.addr_en||S.addr_so)T.ad=['Address: '+E(S.addr_en||S.addr_so),'Cinwaan: '+E(S.addr_so||S.addr_en)];
+if(S.hrs_en||S.hrs_so)T.hrs=['Opening hours: '+E(S.hrs_en||S.hrs_so),'Saacadaha shaqada: '+E(S.hrs_so||S.hrs_en)];
+if(S.story_en||S.story_so)T.abt=[E(S.story_en||S.story_so),E(S.story_so||S.story_en)];
+if(S.mission_en||S.mission_so)T.mist=[E(S.mission_en||S.mission_so),E(S.mission_so||S.mission_en)];
+if(S.tes.length)T.tes=['What customers say','Waxa macaamiisha yidhaahdaan'];
+if(S.team.length)T.team=['Our team','Kooxdayada'];
+const n=String(S.wa||'').replace(/\D/g,'');if(n)$('#wa').href='https://wa.me/'+n}
+async function loadSite(){if(!CFG)return;try{const r=await fetch(SB_URL+'/rest/v1/settings?key=eq.site&select=value',{headers:H()});if(!r.ok)throw 0;const j=await r.json();if(j[0]&&j[0].value){S={team:[],tes:[],...j[0].value};applySite()}}catch(e){}}
+function tesList(){return S.tes.length?S.tes.map(m=>`<blockquote class="card svc" style="margin:0"><p>“${E(lang==='so'?(m.text_so||m.text_en):(m.text_en||m.text_so))}”</p><span class="note">${E(m.name)}</span></blockquote>`).join(''):[1,2,3].map(n=>`<blockquote class="card svc" style="margin:0"><p>${lang==='so'?'“Adeegga wuu degdeg ahaa, qiimihiina waa cad yahay.”':'“The service was quick and the price was clear.”'}</p><span class="note">${t('ph1')} ${n}</span></blockquote>`).join('')}
+async function send(f,v){const o=f.querySelector('.ok'),IN={b:'Buy House',r:'Rent',l:'Buy Land',o:'Other'};let good=true;
+if(CFG){try{const p=L.find(x=>x.id===+location.hash.split('-')[1]);const r=await fetch(SB_URL+'/rest/v1/messages',{method:'POST',headers:{...H(),Prefer:'return=minimal'},body:JSON.stringify({name:v('n'),phone:v('p'),email:v('e')||'',interest:f.elements.i?IN[f.elements.i.value]:'Property inquiry',message:v('m')+(f.dataset.f==='d'&&p?'\n[Property: '+p.ti[0]+']':'')})});good=r.ok}catch(e){good=false}}
+o.textContent=t(good?'okm':'serr2');o.style.background=good?'':'#fde7e5';o.hidden=false;if(good)f.reset()}
 /* ===== 5. ROUTER & LANGUAGE ===== */
 function route(){const h=(location.hash||'#home').slice(1);let html,name=h;
 if(h.startsWith('property-')){html=detail(+h.split('-')[1]);name='properties'}
@@ -239,11 +261,11 @@ document.documentElement.lang=lang;const K={properties:'props',favorites:'fvt',a
 document.querySelector('meta[name=description]').content=lang==='so'?'Guryo iib ah, hanti kiro ah iyo dhul iib ah. Darsame Real Estate.':'Houses for sale, rentals and land for sale. Darsame Real Estate.';
 cur=name;nav();
 $('#hc').textContent=t('contact');
-$('#foot').innerHTML=`<div><strong>Darsame Real Estate</strong><p>${t('hs')}</p></div><div><strong>${t('fq')}</strong><a href="#home">${t('home')}</a><a href="#properties">${t('props')}</a><a href="#about">${t('about')}</a><a href="#contact">${t('contact')}</a></div><div><strong>${t('fc')}</strong><p>${t('ph')}<br>${t('em')}<br>${t('ad')}</p><a href="#home">Facebook</a><a href="#home">Instagram</a></div>`;
+$('#foot').innerHTML=`<div><strong>Darsame Real Estate</strong><p>${t('hs')}</p></div><div><strong>${t('fq')}</strong><a href="#home">${t('home')}</a><a href="#properties">${t('props')}</a><a href="#about">${t('about')}</a><a href="#contact">${t('contact')}</a></div><div><strong>${t('fc')}</strong><p>${t('ph')}<br>${t('em')}<br>${t('ad')}</p>${link(S.fb)?`<a href="${link(S.fb)}" target="_blank" rel="noopener">Facebook</a>`:''}${link(S.ig)?`<a href="${link(S.ig)}" target="_blank" rel="noopener">Instagram</a>`:''}</div>`;
 document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
 paint();window.scrollTo(0,0)}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('dre-lang',lang)}catch(e){}route()});
-window.addEventListener('hashchange',route);load().then(route);
+window.addEventListener('hashchange',route);Promise.all([load(),loadSite()]).then(route);
 </script>
 </body>
 </html>
