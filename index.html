@@ -196,11 +196,12 @@ function nav(){$('#nav').innerHTML=[['home','home'],['properties','props'],['fav
 function favs(){const l=L.filter(i=>FAV.includes(i.id));return `<section><div class="wrap"><h1 style="font-size:2.2rem">${t('fvt')}</h1>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<p class="card svc">${t('fv0')}</p>`}</div></section>`}
 /* ===== ADMIN (only the site owner/editors see the panel). Saving republishes the site with the new listings. ===== */
 /* ===== SUPABASE: paste your two values below. The anon key is public and safe; NEVER paste the service_role key. ===== */
-const SB_URL='https://kjypqzgwsnlmnadamjjf.supabase.co/rest/v1/',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqeXBxemd3c25sbW5hZGFtampmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDIyNzMsImV4cCI6MjExMTg3ODI3M30.9Hds6C4vIx4_wA0ZQO3z0V2aDMvA2q4amIQj5JvqMSY',CFG=!SB_URL.includes('PASTE');
+const SB_URL='PASTE_URL_HERE',SB_KEY='PASTE_ANON_KEY_HERE',CFG=!SB_URL.includes('PASTE');
 let TOKEN='';try{TOKEN=sessionStorage.getItem('dre-tk')||''}catch(e){}isAdm=!!TOKEN;
 const H=a=>({apikey:SB_KEY,Authorization:'Bearer '+(a||SB_KEY),'Content-Type':'application/json'});
-async function load(){if(!CFG)return;try{const r=await fetch(SB_URL+'/rest/v1/listings?select=*&order=created_at.desc',{headers:H()});if(!r.ok)throw 0;
-L=(await r.json()).map(w=>({id:w.id,k:w.kind,p:w.ptype,a:w.area,pr:+w.price,b:w.beds||0,ba:w.baths||0,s:+w.size,d:(w.created_at||'').slice(0,10),ti:[w.title_en||w.title_so||'',w.title_so||w.title_en||''],de:[w.desc_en||w.desc_so||'',w.desc_so||w.desc_en||''],f:[]}))}catch(e){L=[]}}
+function dbStatus(ok,m){if(!/[?&]status/.test(location.search))return;let e=document.getElementById('dbs');if(!e){e=document.createElement('div');e.id='dbs';e.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9;padding:8px 14px;border-radius:99px;color:#fff;font:600 13px Inter,sans-serif';document.body.appendChild(e)}e.textContent=m||(ok?'Supabase: lagu xidhay ✓':'Supabase: lama xidhin ✗');e.style.background=ok?'#1a7f45':'#b3261e'}
+async function load(){if(!CFG){dbStatus(0,'Supabase: URL/key lama dhigin ✗ (tusaale ayaa muuqda)');return}try{const r=await fetch(SB_URL+'/rest/v1/listings?select=*&order=created_at.desc',{headers:H()});if(!r.ok)throw 0;
+L=(await r.json()).map(w=>({id:w.id,k:w.kind,p:w.ptype,a:w.area,pr:+w.price,b:w.beds||0,ba:w.baths||0,s:+w.size,d:(w.created_at||'').slice(0,10),ti:[w.title_en||w.title_so||'',w.title_so||w.title_en||''],de:[w.desc_en||w.desc_so||'',w.desc_so||w.desc_en||''],f:[]}));dbStatus(1)}catch(e){L=[];dbStatus(0)}}
 async function login(em,pw){try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:em,password:pw})});if(!r.ok)return false;TOKEN=(await r.json()).access_token;try{sessionStorage.setItem('dre-tk',TOKEN)}catch(e){}isAdm=true;return true}catch(e){return false}}
 function logout(){TOKEN='';isAdm=false;try{sessionStorage.removeItem('dre-tk')}catch(e){}route()}
 async function done(r){if(r.ok){await load();route();return}if(r.status===401||r.status===403)logout();const m=$('#amsg');if(m)m.textContent=t('serr')}
@@ -242,10 +243,6 @@ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-presse
 paint();window.scrollTo(0,0)}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('dre-lang',lang)}catch(e){}route()});
 window.addEventListener('hashchange',route);load().then(route);
-
-  
-
-  
 </script>
 </body>
 </html>
