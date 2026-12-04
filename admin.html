@@ -62,7 +62,7 @@ input,select,textarea{font:inherit;padding:10px;border:1px solid var(--line);bor
 <div class="msg" id="msg" hidden></div>
 <script>
 /* PASTE your Supabase values (anon key only, NEVER the service_role key) */
-const SB_URL='https://kjypqzgwsnlmnadamjjf.supabase.co/rest/v1/',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqeXBxemd3c25sbW5hZGFtampmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDIyNzMsImV4cCI6MjExMTg3ODI3M30.9Hds6C4vIx4_wA0ZQO3z0V2aDMvA2q4amIQj5JvqMSY';
+const SB_URL='PASTE_URL_HERE',SB_KEY='PASTE_ANON_KEY_HERE';
 const CFG=!SB_URL.includes('PASTE')&&!SB_KEY.includes('PASTE'); /* true = Supabase values were pasted */
 function setDb(ok,m){const e=$('#db');e.textContent=m||(ok?'Supabase: lagu xidhay ✓':'Supabase: lama xidhin ✗');e.style.background=ok?'#1a7f45':'#b3261e'}
 const $=s=>document.querySelector(s);let tk='',rows=[],ed=null;try{tk=sessionStorage.getItem('dre-tk')||''}catch(e){}
@@ -84,7 +84,7 @@ function fill(r){ed=r?r.id:null;$('#ft').textContent=r?'Wax ka beddel hantida':'
 $('#k').value=r?r.kind:'sale';$('#p').value=r?r.ptype:'house';$('#a').value=r?dec(r.area):'';$('#pr').value=r?r.price:'';$('#b').value=r?r.beds:'';$('#ba').value=r?r.baths:'';$('#s').value=r?r.size:'';
 tx.t={en:r?dec(r.title_en):'',so:r?dec(r.title_so):''};tx.d={en:r?dec(r.desc_en):'',so:r?dec(r.desc_so):''};showTx('t');showTx('d');tgl()}
 async function call(url,opt){try{const r=await fetch(url,{...opt,headers:H(tk)});if(r.status===401||r.status===403){out();toast('Fadlan mar kale gal.');return false}if(!r.ok)throw 0;return true}catch(e){toast('Lama kaydin karin. Isku day mar kale.');return false}}
-$('#lf').onsubmit=async e=>{e.preventDefault();try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:e.target.em.value,password:e.target.pw.value})});if(!r.ok){$('#le').textContent='Email ama furaha sirta waa khalad.';return}tk=(await r.json()).access_token;try{sessionStorage.setItem('dre-tk',tk)}catch(x){}$('#le').textContent='';show()}catch(x){$('#le').textContent='Database lama gaari karo.'}};
+$('#lf').onsubmit=async e=>{e.preventDefault();if(!CFG){$('#le').textContent='Marka hore ku dhaji Supabase URL iyo anon key faylka admin.html.';return}try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:e.target.em.value,password:e.target.pw.value})});if(!r.ok){const j=await r.json().catch(()=>({})),m=j.error_description||j.msg||j.message||'';$('#le').textContent=/not confirmed/i.test(m)?'Email-kaaga lama xaqiijin. Supabase: Authentication, Users, user-ka dooro oo xaqiiji.':/invalid login/i.test(m)?'Email ama furaha sirta waa khalad.':(/api key|apikey/i.test(m)||r.status===401)?'Anon key-gu waa khalad. Dib uga koobi Supabase: Settings, API.':'Khalad: '+(m||r.status);return}tk=(await r.json()).access_token;try{sessionStorage.setItem('dre-tk',tk)}catch(x){}$('#le').textContent='';show()}catch(x){$('#le').textContent='Database lama gaari karo.'}};
 $('#f').onsubmit=async e=>{e.preventDefault();let te=tx.t.en.trim(),ts=tx.t.so.trim(),de=tx.d.en.trim(),ds=tx.d.so.trim();if(!te&&!ts){toast('Fadlan geli magac (English ama Soomaali).');return}
 te=te||ts;ts=ts||te;de=de||ds;ds=ds||de;const land=$('#k').value==='land';
 const row={kind:$('#k').value,ptype:land?'land':$('#p').value,area:sv($('#a').value.trim()),price:+$('#pr').value,beds:land?0:+$('#b').value||0,baths:land?0:+$('#ba').value||0,size:+$('#s').value,title_en:sv(te),title_so:sv(ts),desc_en:sv(de),desc_so:sv(ds)};
