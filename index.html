@@ -244,21 +244,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.datas
 window.addEventListener('hashchange',route);load().then(route);
 
   
-<srcipt> 
-  sync function testSupabaseConnection() {
-    const { data, error } = await supabaseClient
-        .from('listings')
-        .select('*')
-        .limit(5);
 
-    if (error) {
-        console.error('Connection Error:', error.message);
-    } else {
-        console.log('Supabase Connected:', data);
-    }
-}
-  
-  </srcipt>
   
 </script>
 </body>
