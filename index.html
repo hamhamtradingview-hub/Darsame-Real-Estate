@@ -242,6 +242,20 @@ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-presse
 paint();window.scrollTo(0,0)}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('dre-lang',lang)}catch(e){}route()});
 window.addEventListener('hashchange',route);load().then(route);
+
+  sync function testSupabaseConnection() {
+    const { data, error } = await supabaseClient
+        .from('listings')
+        .select('*')
+        .limit(5);
+
+    if (error) {
+        console.error('Connection Error:', error.message);
+    } else {
+        console.log('Supabase Connected:', data);
+    }
+}
 </script>
+  
 </body>
 </html>
